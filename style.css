@@ -747,12 +747,25 @@ h1, h2, h3 { margin: 0; font-weight: 500; }
 }
 .gallery__item svg { width: 22%; height: auto; }
 .gallery__item--tall { aspect-ratio: 3 / 4; }
-.gallery__img {
+.gallery__img,
+.gallery__video {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform .4s ease;
+    background: #000;
+}
+.gallery__img { transition: transform .4s ease; }
+.gallery__video {
+    position: absolute;
+    inset: 0;
+}
+.gallery__item--video .gallery__cap {
+    top: 0;
+    bottom: auto;
+    padding: .85rem 1rem 1.8rem;
+    background: linear-gradient(180deg, rgba(15, 9, 3, .82), transparent);
+    pointer-events: none;
 }
 .gallery__cap {
     position: absolute;

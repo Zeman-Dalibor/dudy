@@ -222,11 +222,13 @@ def main():
     OUTPUT.mkdir()
     for name in ("style.css", "gallery.js", "site-router.js"):
         shutil.copy2(ROOT / name, OUTPUT / name)
-    for asset in (ROOT / "img").rglob("*"):
-        if asset.is_file():
-            target = OUTPUT / "img" / asset.relative_to(ROOT / "img")
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(asset, target)
+    for folder in ("img", "video"):
+        source_dir = ROOT / folder
+        for asset in source_dir.rglob("*"):
+            if asset.is_file():
+                target = OUTPUT / folder / asset.relative_to(source_dir)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(asset, target)
 
     sitemap_urls = []
     for locale in LOCALES:
